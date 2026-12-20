@@ -35,7 +35,8 @@ docker build -t ai-api . && docker run -p 8000:8000 ai-api
 1. Create an ECR repository `production-ai-api`, an ECS cluster and Fargate service (names in `.github/workflows/ci.yml`), and a PostgreSQL database (RDS).
 2. Store `OPENAI_API_KEY` and `DATABASE_URL` in Secrets Manager; reference them in `infra/task-definition.json` (replace `<ACCOUNT_ID>`).
 3. Create an IAM role GitHub can assume via OIDC and save its ARN as the repository secret `AWS_ROLE_ARN`. No long-lived AWS keys are stored.
-4. Push to `main`: tests run, the image is built and pushed, and the service is updated.
+4. Set the repository variable `DEPLOY_ENABLED` to `true` (Settings > Secrets and variables > Actions > Variables).
+5. Push to `main`: tests run, the image is built and pushed, and the service is updated. Until `DEPLOY_ENABLED` is set, only the test job runs.
 
 ## Quality gates
 - CI fails if test coverage drops below 80% (`--cov-fail-under=80`).
